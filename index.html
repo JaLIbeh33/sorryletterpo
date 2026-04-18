@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Sorry Po🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #FF8DA1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: twinkle var(--dur) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50%       { opacity: 0.75; transform: scale(1.5); }
+    }
+
+    .overlay {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 28px;
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      max-width: 420px;
+      width: 90vw;
+      box-shadow: 0 8px 40px rgba(160, 40, 70, 0.18);
+    }
+
+    .cat-svg {
+      width: 150px;
+      height: 150px;
+      animation: float 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(180, 50, 80, 0.22));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50%       { transform: translateY(-16px) rotate(1deg); }
+    }
+
+    .tail {
+      animation: wag 1.2s ease-in-out infinite;
+      transform-origin: 95px 118px;
+    }
+
+    @keyframes wag {
+      0%, 100% { transform: rotate(0deg); }
+      30%      { transform: rotate(18deg); }
+      70%      { transform: rotate(-12deg); }
+    }
+
+    .pupil {
+      animation: blink 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes blink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95%            { transform: scaleY(0.08); }
+    }
+
+    .ear-left  { animation: ear-wiggle 3s ease-in-out infinite; transform-origin: 42px 28px; }
+    .ear-right { animation: ear-wiggle 3s ease-in-out infinite 0.4s; transform-origin: 98px 28px; }
+
+    @keyframes ear-wiggle {
+      0%, 80%, 100% { transform: rotate(0deg); }
+      85%            { transform: rotate(-8deg); }
+      90%            { transform: rotate(5deg); }
+    }
+
+    .heart-icon {
+      animation: heartbeat 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50%      { transform: scale(1.28); opacity: 1; }
+    }
+
+    .apology-text {
+      text-align: center;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .apology-text p {
+      font-size: 17px;
+      color: #5a1a28;
+      font-weight: 500;
+      line-height: 1.65;
+      transition: opacity 0.35s ease;
+    }
+
+    .click-btn {
+      font-family: 'STIX Two Math', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: #fff;
+      background: linear-gradient(135deg, #e8637a 0%, #c94060 100%);
+      border: none;
+      border-radius: 50px;
+      padding: 14px 46px;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 20px rgba(180, 50, 70, 0.32);
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-shadow: 0 1px 4px rgba(100, 10, 30, 0.2);
+    }
+
+    .click-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 28px rgba(180, 50, 70, 0.42);
+    }
+
+    .click-btn:active {
+      transform: scale(0.97);
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .fheart {
+      position: absolute;
+      font-size: 22px;
+      animation: rise var(--dur2) ease-out forwards;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(0)     scale(0.7) rotate(var(--rot));  opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.3) rotate(var(--rot2)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="floating-hearts" id="fhearts"></div>
+
+  <div class="overlay">
+
+    <svg class="cat-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <g class="heart-icon" transform="translate(62, 4)">
+        <path d="M8,3 C8,1 6,0 4,0 C2,0 0,1.5 0,4 C0,7 4,11 8,14 C12,11 16,7 16,4 C16,1.5 14,0 12,0 C10,0 8,1 8,3 Z"
+              fill="#ff6b8a" opacity="0.95"/>
+      </g>
+      <ellipse cx="70" cy="95" rx="36" ry="32" fill="#ffe0e8"/>
+      <ellipse cx="70" cy="88" rx="33" ry="30" fill="#ffd0dc"/>
+      <path class="tail"
+            d="M100 118 Q130 108 125 88 Q120 72 110 80"
+            stroke="#ffb3c1" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="122" rx="12" ry="8" fill="#ffb3c1"/>
+      <ellipse cx="90" cy="122" rx="12" ry="8" fill="#ffb3c1"/>
+      <ellipse cx="54" cy="114" rx="10" ry="7" fill="#ffd0dc"/>
+      <ellipse cx="86" cy="114" rx="10" ry="7" fill="#ffd0dc"/>
+      <circle cx="70" cy="60" r="34" fill="#ffd0dc"/>
+      <polygon class="ear-left"  points="36,38 28,10 54,32" fill="#ffd0dc"/>
+      <polygon class="ear-left"  points="38,36 32,16 52,33" fill="#ffb3c1"/>
+      <polygon class="ear-right" points="104,38 112,10 86,32" fill="#ffd0dc"/>
+      <polygon class="ear-right" points="102,36 108,16 88,33" fill="#ffb3c1"/>
+      <ellipse cx="57" cy="60" rx="9" ry="10" fill="white"/>
+      <ellipse class="pupil" cx="57" cy="60" rx="5" ry="6" fill="#3d1a2e"/>
+      <circle cx="55" cy="58" r="1.5" fill="white"/>
+      <ellipse cx="83" cy="60" rx="9" ry="10" fill="white"/>
+      <ellipse class="pupil" cx="83" cy="60" rx="5" ry="6" fill="#3d1a2e"/>
+      <circle cx="81" cy="58" r="1.5" fill="white"/>
+      <path d="M67 70 L70 73 L73 70 Q70 67 67 70Z" fill="#ff8da1"/>
+      <path d="M64 75 Q70 80 76 75" stroke="#c94060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <line x1="36" y1="68" x2="60" y2="71" stroke="#c94060" stroke-width="1" opacity="0.5"/>
+      <line x1="36" y1="74" x2="60" y2="74" stroke="#c94060" stroke-width="1" opacity="0.5"/>
+      <line x1="104" y1="68" x2="80" y2="71" stroke="#c94060" stroke-width="1" opacity="0.5"/>
+      <line x1="104" y1="74" x2="80" y2="74" stroke="#c94060" stroke-width="1" opacity="0.5"/>
+      <ellipse cx="47" cy="72" rx="8" ry="5" fill="#ff8da1" opacity="0.35"/>
+      <ellipse cx="93" cy="72" rx="8" ry="5" fill="#ff8da1" opacity="0.35"/>
+      <ellipse cx="70" cy="100" rx="14" ry="16" fill="#ffe8ed" opacity="0.6"/>
+    </svg>
+
+    <div class="apology-text">
+      <p id="apology-msg">I'm sorry bi na wala ako naka go sayo after class 🌸</p>
+    </div>
+
+    <button class="click-btn" onclick="nextApology()">Click Here</button>
+
+  </div>
+
+  <script>
+    const messages = [
+      "I'm sorry bi na wala ako naka go sayo after class 🌸",
+      "Nag dali2x na ako nun kasi last jeep na lang daw sabi ng conductor. 💕",
+      "My bad for making you wait tas di ako nag sulpot. 🌷",
+      "I really wanted to meet and I should have informed you ahead. 🥺",
+      "I am sorry talaga na wala ako nagsabi and just told you na nasa jeep na ako. 💗",
+      "I'm so sorry talaga bi. Not my intention to leave you hanging. 🩷",
+      "Bawi ako sa susunod ha. If that's alr sa imoa? 🌺",
+      "Sorry talaga bi. Ilysm and my bad dyud. 🐾💕",
+    ];
+    let idx = 0;
+
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 28; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.cssText = `
+        left: ${Math.random() * 100}%;
+        top:  ${Math.random() * 100}%;
+        --dur: ${2 + Math.random() * 3}s;
+        animation-delay: ${Math.random() * 3}s;
+      `;
+      starsContainer.appendChild(s);
+    }
+
+    function nextApology() {
+      idx = (idx + 1) % messages.length;
+      const msg = document.getElementById('apology-msg');
+      msg.style.opacity = '0';
+      setTimeout(() => {
+        msg.textContent = messages[idx];
+        msg.style.opacity = '1';
+      }, 340);
+      spawnHearts();
+    }
+
+    function spawnHearts() {
+      const container = document.getElementById('fhearts');
+      const btn = document.querySelector('.click-btn');
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top;
+      const emojis = ['💗', '💕', '🌸', '💖', '🌷', '🩷', '✨'];
+
+      for (let i = 0; i < 8; i++) {
+        const h = document.createElement('div');
+        h.className = 'fheart';
+        const x   = cx + (Math.random() - 0.5) * 220;
+        const rot  = (Math.random() - 0.5) * 30;
+        const rot2 = rot + (Math.random() - 0.5) * 20;
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.cssText = `
+          left: ${x}px;
+          top:  ${cy}px;
+          --dur2: ${0.9 + Math.random() * 0.7}s;
+          --rot:  ${rot}deg;
+          --rot2: ${rot2}deg;
+          animation-delay: ${i * 0.07}s;
+        `;
+        container.appendChild(h);
+        setTimeout(() => h.remove(), 2400);
+      }
+    }
+  </script>
+</body>
+</html>
